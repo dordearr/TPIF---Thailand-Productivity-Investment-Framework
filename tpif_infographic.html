@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>TPIF — Thailand Productivity Investment Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EFF1E9;
+    --paper-line: #DAD9CC;
+    --ink: #16233F;
+    --ink-soft: #4B5670;
+    --gold: #B98A2E;
+    --gold-soft: #E4CFA0;
+    --teal: #2F6F5E;
+    --teal-soft: #DCE9E4;
+    --brick: #7A3327;
+    --brick-soft: #EADAD3;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:#8a8c7f; padding:40px 0; font-family:'Sarabun',sans-serif; }
+  .page{
+    width:1280px; height:720px;
+    background:var(--paper);
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size: 100% 36px;
+    margin:0 auto 40px;
+    position:relative;
+    overflow:hidden;
+    padding:44px 56px 36px;
+    box-shadow:0 10px 34px rgba(0,0,0,0.22);
+    color:var(--ink);
+  }
+  .page::before{ /* left margin rule like a ledger book */
+    content:"";
+    position:absolute; left:96px; top:0; bottom:0;
+    width:1px; background:rgba(122,51,39,0.18);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:600;
+  }
+  h1.title{
+    font-family:'Taviraj', serif; font-weight:700;
+    font-size:40px; color:var(--ink); line-height:1.15; margin-top:6px;
+  }
+  h1.title .en{ font-family:'IBM Plex Mono',monospace; font-size:15px; letter-spacing:2px; color:var(--gold); display:block; margin-bottom:4px; font-weight:600;}
+  .subtitle{ font-size:16px; color:var(--ink-soft); margin-top:6px; font-weight:400; }
+
+  /* seal */
+  .seal{
+    position:absolute; top:36px; right:48px;
+    width:92px; height:92px; border-radius:50%;
+    border:2.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-8deg);
+  }
+  .seal::before{
+    content:""; position:absolute; inset:7px;
+    border:1px dashed var(--gold);
+    border-radius:50%;
+  }
+  .seal-text{
+    font-family:'IBM Plex Mono', monospace; font-weight:700;
+    font-size:11px; color:var(--gold); text-align:center; line-height:1.5;
+    letter-spacing:1px;
+  }
+  .seal-text b{ font-size:20px; display:block; letter-spacing:2px; }
+
+  .pagenum{
+    position:absolute; bottom:28px; right:56px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-soft);
+    letter-spacing:1px;
+  }
+  .footer-tag{
+    position:absolute; bottom:28px; left:96px;
+    font-family:'Taviraj',serif; font-style:italic; font-size:14px; color:var(--brick);
+    padding-left:16px;
+  }
+
+  .ledger-divider{
+    border:none; border-top:1.5px dashed var(--ink-soft);
+    opacity:0.35; margin: 14px 0 18px;
+    position:relative;
+  }
+
+  /* stat cards */
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .stat-card{
+    background:var(--brick-soft); border:1px solid rgba(122,51,39,0.25);
+    border-radius:4px; padding:14px 14px 12px;
+  }
+  .stat-card .num{ font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:26px; color:var(--brick); }
+  .stat-card .label{ font-size:12.5px; color:var(--ink); margin-top:4px; line-height:1.35; }
+
+  .two-col{ display:grid; grid-template-columns:1.15fr 1fr; gap:36px; margin-top:8px; }
+  .block-label{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700;
+    color:var(--teal); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px;
+  }
+  .block-label.gold{ color:var(--gold); }
+  .body-text{ font-size:14.5px; line-height:1.65; color:var(--ink); }
+  ul.check{ list-style:none; margin-top:8px; }
+  ul.check li{ font-size:14px; line-height:1.7; padding-left:20px; position:relative; }
+  ul.check li::before{ content:"◆"; position:absolute; left:0; top:1px; font-size:9px; color:var(--teal); }
+
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600;
+    background:var(--teal-soft); color:var(--teal); border:1px solid rgba(47,111,94,0.35);
+    border-radius:3px; padding:4px 9px;
+  }
+
+  /* mechanism flow */
+  .flow{ display:flex; align-items:stretch; gap:0; margin-top:10px; }
+  .flow-step{
+    flex:1; background:#fff; border:1px solid var(--paper-line);
+    border-radius:4px; padding:14px 12px; position:relative; min-height:118px;
+  }
+  .flow-step + .flow-step{ margin-left:18px; }
+  .flow-step + .flow-step::before{
+    content:"→"; position:absolute; left:-18px; top:50%; transform:translateY(-50%);
+    font-size:16px; color:var(--gold); font-weight:700;
+  }
+  .flow-step .idx{
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:11px; color:var(--gold);
+  }
+  .flow-step .txt{ font-size:12.6px; line-height:1.5; margin-top:6px; color:var(--ink); }
+
+  /* budget table */
+  .btable{ width:100%; border-collapse:collapse; margin-top:10px; }
+  .btable th{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase;
+    letter-spacing:0.5px; text-align:left; color:var(--ink-soft); font-weight:600;
+    border-bottom:1.5px solid var(--ink); padding:4px 8px 6px 0;
+  }
+  .btable td{ font-size:12.6px; padding:6px 8px 6px 0; border-bottom:1px solid var(--paper-line); }
+  .btable td.mono, .btable th.mono{ font-family:'IBM Plex Mono',monospace; }
+  .btable tr.total td{ font-weight:700; border-bottom:none; border-top:1.5px solid var(--ink); padding-top:8px; color:var(--gold); }
+
+  .agency-list{ margin-top:10px; }
+  .agency-item{ display:flex; gap:8px; font-size:12.8px; padding:5px 0; border-bottom:1px dotted var(--paper-line); }
+  .agency-item .role{ font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; color:#fff; background:var(--ink); padding:2px 6px; border-radius:2px; white-space:nowrap; height:fit-content;}
+
+  /* OKR cards */
+  .okr-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:10px; }
+  .okr-card{ background:#fff; border:1px solid var(--paper-line); border-left:4px solid var(--teal); border-radius:2px; padding:9px 14px; }
+  .okr-card .o-num{ font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--teal); font-size:11px; letter-spacing:1px;}
+  .okr-card .o-title{ font-family:'Taviraj',serif; font-weight:600; font-size:15.5px; margin:3px 0 6px; }
+  .okr-card .kr{ font-size:12px; line-height:1.55; color:var(--ink-soft); }
+  .okr-card .kr b{ color:var(--ink); font-family:'IBM Plex Mono',monospace; }
+
+  /* timeline */
+  .timeline{ display:flex; margin-top:14px; gap:10px; }
+  .tl-year{ flex:1; }
+  .tl-bar{ height:8px; border-radius:4px; }
+  .tl-year:nth-child(1) .tl-bar{ background:var(--brick); }
+  .tl-year:nth-child(2) .tl-bar{ background:var(--gold); }
+  .tl-year:nth-child(3) .tl-bar{ background:var(--teal); }
+  .tl-label{ font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; margin-top:6px; }
+  .tl-desc{ font-size:12px; color:var(--ink-soft); margin-top:3px; line-height:1.5; }
+
+  .benefit-row{ display:flex; gap:16px; margin-top:8px; }
+  .benefit{ flex:1; background:var(--gold-soft); border-radius:4px; padding:12px 14px; text-align:left; }
+  .benefit .bicon{ font-size:20px; }
+  .benefit .btxt{ font-size:12.6px; margin-top:6px; line-height:1.4; color:var(--ink); font-weight:500;}
+
+  .closer{
+    margin-top:8px; text-align:center; padding:8px 0 2px;
+  }
+  .closer .th{ font-family:'Taviraj',serif; font-weight:700; font-size:22px; color:var(--ink); }
+  .closer .en{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold); letter-spacing:2px; margin-top:4px; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="seal"><div class="seal-text"><b>TPIF</b>2026–2028<br>PILOT</div></div>
+  <div class="eyebrow">แนวทางที่ 1 · ต่อยอดมาตรการภาครัฐที่มีอยู่ &nbsp;|&nbsp; หัวข้อ: Digital &amp; AI</div>
+  <h1 class="title"><span class="en">THAILAND PRODUCTIVITY INVESTMENT FRAMEWORK</span>TPIF: กรอบการลงทุนภาครัฐเพื่อผลิตภาพแห่งประเทศไทย</h1>
+  <div class="subtitle">เปลี่ยนงบประมาณจาก "รายจ่ายเพื่อกิจกรรม" สู่ "การลงทุนที่วัดผลลัพธ์ทางเศรษฐกิจได้จริง" — เริ่มนำร่องที่ SME AI Transformation</div>
+
+  <hr class="ledger-divider">
+
+  <div class="block-label" style="color:var(--brick);">ปัญหาเชิงโครงสร้าง</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="num">23%</div><div class="label">สัดส่วนการลงทุน (GFCF) ต่อ GDP นิ่งมา 25 ปี</div></div>
+    <div class="stat-card"><div class="num">86.8%</div><div class="label">หนี้ครัวเรือนต่อ GDP (Q3/2568)</div></div>
+    <div class="stat-card"><div class="num">22.1%</div><div class="label">สัดส่วนผู้สูงอายุ 60+ ของประชากร (จาก 14.4% ปี 2558)</div></div>
+    <div class="stat-card"><div class="num">1.3%</div><div class="label">การเติบโตของผลิตภาพ (TFP) ต่อปี ลดจาก 2.0%</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="block-label">แนวคิดหลัก</div>
+      <div class="body-text">ประเทศไทยไม่ได้ขาด "นโยบาย" — รัฐมีมาตรการสนับสนุน SMEs, AI, ทักษะแรงงาน และ BOI อยู่แล้ว แต่ระบบวัดผลยังอิงจำนวนผู้เข้าร่วมกิจกรรม ไม่ใช่ผลลัพธ์ทางเศรษฐกิจที่เกิดขึ้นจริง<br><br>
+      <b>TPIF ไม่ใช่นโยบายใหม่ แต่เป็นกลไกทางการคลังใหม่ (Outcome-Based Incentive)</b> ที่สอดแทรกเข้าไปในมาตรการเดิม โดยไม่แทนที่ระบบงบประมาณที่มีอยู่ — เช่นเดียวกับที่ BOI เป็นกลไกเสริมของระบบภาษี ไม่ใช่การปฏิรูปภาษีทั้งระบบ</div>
+    </div>
+    <div>
+      <div class="block-label gold">วัตถุประสงค์</div>
+      <ul class="check">
+        <li>เพิ่มผลิตภาพ SMEs ผ่านการลงทุน AI/Digital</li>
+        <li>เพิ่มประสิทธิภาพการใช้งบประมาณภาครัฐ (Fiscal ROI)</li>
+        <li>สร้างระบบวัดผลตอบแทนของการลงทุนภาครัฐที่ตรวจสอบได้</li>
+        <li>วางรากฐานสู่เป้าหมายประเทศรายได้สูง ปี 2580 (2037)</li>
+      </ul>
+      <div class="block-label gold" style="margin-top:14px;">กลุ่มเป้าหมาย</div>
+      <div class="body-text">SMEs ไทยที่พร้อมลงทุน AI/Digital แบ่ง 3 ระดับตามเกณฑ์ OSMEP (รายย่อย/รายเล็ก/รายกลาง) ระยะนำร่อง ก่อนขยายสู่ทักษะดิจิทัลแรงงานและ Green Transition ในระยะถัดไป</div>
+    </div>
+  </div>
+
+  <div class="footer-tag">"ประเทศไทยไม่จำเป็นต้องใช้งบประมาณมากขึ้น แต่ต้องทำให้ทุกบาทสร้างคุณค่าทางเศรษฐกิจได้มากขึ้น"</div>
+  <div class="pagenum">01 / 03</div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+  <div class="seal"><div class="seal-text"><b>TPIF</b>2026–2028<br>PILOT</div></div>
+  <div class="eyebrow">กลไกมาตรการ · งบประมาณ · หน่วยงานรับผิดชอบ</div>
+  <h1 class="title" style="font-size:32px;">จาก "จ่ายเพื่อเข้าร่วม" สู่ "ลงทุนเพื่อผลลัพธ์"</h1>
+  <div class="subtitle">นำร่องที่มาตรการ SME AI Transformation — ใช้โครงสร้างหน่วยงานและฐานข้อมูลที่มีอยู่ทั้งหมด</div>
+
+  <hr class="ledger-divider">
+
+  <div class="block-label">กลไกมาตรการ (6 ขั้นตอน)</div>
+  <div class="flow">
+    <div class="flow-step"><div class="idx">01</div><div class="txt">SME สมัครเข้าร่วม และร่วมกำหนด OKRs กับหน่วยประเมิน</div></div>
+    <div class="flow-step"><div class="idx">02</div><div class="txt">รัฐร่วมลงทุนทันที <b>30%</b> ของมูลค่าโครงการ (ไม่ต้องรอผล)</div></div>
+    <div class="flow-step"><div class="idx">03</div><div class="txt">SME ลงทุนส่วนที่เหลือ และดำเนินการปรับใช้ AI/Digital</div></div>
+    <div class="flow-step"><div class="idx">04</div><div class="txt">ตรวจผลจากข้อมูลจริง: e-Tax Invoice, PromptBiz, ประกันสังคม</div></div>
+    <div class="flow-step"><div class="idx">05</div><div class="txt">บรรลุ OKR → รัฐจ่ายเพิ่มอีก <b>20%</b> (Outcome Bonus)</div></div>
+    <div class="flow-step"><div class="idx">06</div><div class="txt">ผลลัพธ์ป้อนกลับสู่การจัดสรรงบประมาณรอบถัดไป</div></div>
+  </div>
+
+  <div class="two-col" style="margin-top:18px; grid-template-columns:1.5fr 1fr;">
+    <div>
+      <div class="block-label gold">งบประมาณ (นำร่อง 3 ปี · 2,000 ราย)</div>
+      <table class="btable">
+        <tr><th>ระดับ SME (เกณฑ์ OSMEP)</th><th class="mono">มูลค่าโครงการ</th><th class="mono">จำนวนราย</th><th class="mono">งบสูงสุด/ราย</th></tr>
+        <tr><td>รายย่อย (รายได้ ≤ 1.8 ล้านบาท)</td><td class="mono">฿50k–150k</td><td class="mono">1,200</td><td class="mono">~฿75,000</td></tr>
+        <tr><td>รายเล็ก (1.8–100 ล้านบาท)</td><td class="mono">฿200k–800k</td><td class="mono">600</td><td class="mono">~฿400,000</td></tr>
+        <tr><td>รายกลาง (100–300 ล้านบาท)</td><td class="mono">฿1–3 ล้าน</td><td class="mono">200</td><td class="mono">~฿1,500,000</td></tr>
+        <tr><td>ระบบ IT / ตรวจสอบข้อมูล (ครั้งเดียว)</td><td></td><td></td><td class="mono">฿150 ล้าน</td></tr>
+        <tr><td>ที่ปรึกษา / คัดกรอง OKR</td><td></td><td></td><td class="mono">฿100 ล้าน</td></tr>
+        <tr><td>ประเมินผลอิสระ (Independent M&amp;E)</td><td></td><td></td><td class="mono">฿100 ล้าน</td></tr>
+        <tr class="total"><td>รวมงบประมาณ 3 ปี</td><td></td><td></td><td class="mono">~฿715 ล้านบาท</td></tr>
+      </table>
+      <div class="body-text" style="margin-top:8px; font-size:12px; color:var(--ink-soft);">แหล่งงบประมาณ: จัดสรรจากงบพัฒนาเศรษฐกิจดิจิทัลเดิม (DEPA/OSMEP) และงบสนับสนุน SME ที่มีอยู่แล้ว — ไม่ตั้งงบประมาณใหม่</div>
+    </div>
+    <div>
+      <div class="block-label">หน่วยงานรับผิดชอบ</div>
+      <div class="agency-list">
+        <div class="agency-item"><span class="role">เจ้าภาพ</span> กระทรวงการคลัง (FPO + สำนักงบประมาณ)</div>
+        <div class="agency-item"><span class="role">ดิจิทัล</span> DEPA / กระทรวงดิจิทัลเพื่อเศรษฐกิจฯ</div>
+        <div class="agency-item"><span class="role">SME</span> OSMEP (คัดกรอง/ขึ้นทะเบียน)</div>
+        <div class="agency-item"><span class="role">ลงทุน</span> BOI (มาตรการเสริม)</div>
+        <div class="agency-item"><span class="role">ข้อมูล</span> กรมสรรพากร (e-Tax / PromptBiz)</div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">ใช้ PromptPay/e-Tax เดิม</span>
+        <span class="tag">ไม่ต้องออกกฎหมายใหม่</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagenum">02 / 03</div>
+</div>
+
+<!-- ============ PAGE 3 ============ -->
+<div class="page">
+  <div class="seal"><div class="seal-text"><b>TPIF</b>2026–2028<br>PILOT</div></div>
+  <div class="eyebrow">Objectives &amp; Key Results · ระยะเวลาดำเนินโครงการ · ผลที่ประชาชนได้รับ</div>
+  <h1 class="title" style="font-size:32px;">วัดผลได้จริง ทุกบาทตรวจสอบได้</h1>
+
+  <hr class="ledger-divider">
+
+  <div class="block-label">Objective &amp; Key Results (OKRs)</div>
+  <div class="okr-grid">
+    <div class="okr-card">
+      <div class="o-num">O1 — SME PRODUCTIVITY</div>
+      <div class="o-title">เพิ่มผลิตภาพ SMEs ที่เข้าร่วมโครงการ</div>
+      <div class="kr">รายได้ต่อพนักงานเพิ่มขึ้น <b>+12–15%</b> ภายใน 18 เดือน<br>ต้นทุนต่อหน่วยผลผลิตลดลง <b>−8–10%</b></div>
+    </div>
+    <div class="okr-card">
+      <div class="o-num">O2 — FISCAL ROI</div>
+      <div class="o-title">เพิ่มผลตอบแทนต่องบประมาณที่ใช้</div>
+      <div class="kr">ภาษีที่จัดเก็บเพิ่มขึ้นจาก SME ที่เข้าร่วม <b>≥1.1 เท่า</b> ของงบที่จ่ายไป ภายใน 3 ปี</div>
+    </div>
+    <div class="okr-card">
+      <div class="o-num">O3 — REACH &amp; EQUITY</div>
+      <div class="o-title">ครอบคลุม SMEs ทุกระดับอย่างเป็นธรรม</div>
+      <div class="kr">SMEs เข้าร่วม <b>2,000 ราย</b> — 60% รายย่อย, 30% รายเล็ก, 10% รายกลาง</div>
+    </div>
+    <div class="okr-card">
+      <div class="o-num">O4 — SYSTEM PROOF-OF-CONCEPT</div>
+      <div class="o-title">พิสูจน์ว่ากลไกนี้ใช้ได้ทั้งระบบ</div>
+      <div class="kr">ประเมินผลอิสระแล้วเสร็จ และขยายกลไกสู่ <b>1 นโยบายใหม่</b> (เช่น Green Transition) ภายในปีที่ 3</div>
+    </div>
+  </div>
+
+  <div class="block-label" style="margin-top:12px;">ระยะเวลาดำเนินโครงการ</div>
+  <div class="timeline">
+    <div class="tl-year">
+      <div class="tl-bar"></div>
+      <div class="tl-label">ปีที่ 1 · 2569</div>
+      <div class="tl-desc">ออกแบบเกณฑ์ OKR · สร้างระบบ IT เชื่อมข้อมูล · คัดเลือก SME นำร่อง</div>
+    </div>
+    <div class="tl-year">
+      <div class="tl-bar"></div>
+      <div class="tl-label">ปีที่ 2 · 2570</div>
+      <div class="tl-desc">จ่ายเงินร่วมลงทุน 30% · SME ดำเนินโครงการ · เริ่มติดตามผล</div>
+    </div>
+    <div class="tl-year">
+      <div class="tl-bar"></div>
+      <div class="tl-label">ปีที่ 3 · 2571</div>
+      <div class="tl-desc">ประเมินผลอิสระ · จ่าย Incentive 20% · ขยายกลไกสู่นโยบายอื่น</div>
+    </div>
+  </div>
+
+  <div class="block-label" style="margin-top:12px;">สิ่งที่ประชาชนได้รับ</div>
+  <div class="benefit-row">
+    <div class="benefit"><div class="bicon">👷</div><div class="btxt">งานที่มีคุณภาพและรายได้สูงขึ้น จากธุรกิจที่ผลิตภาพสูงขึ้น</div></div>
+    <div class="benefit"><div class="bicon">🏪</div><div class="btxt">ธุรกิจ SME แข่งขันได้มากขึ้นในเศรษฐกิจดิจิทัล</div></div>
+    <div class="benefit"><div class="bicon">📊</div><div class="btxt">งบประมาณภาครัฐถูกใช้อย่างคุ้มค่าและตรวจสอบผลได้จริง</div></div>
+    <div class="benefit"><div class="bicon">🇹🇭</div><div class="btxt">เศรษฐกิจไทยเติบโตอย่างยั่งยืน ใกล้เป้าหมายรายได้สูงปี 2580</div></div>
+  </div>
+
+  <div class="closer">
+    <div class="th">"ทุกบาทนับ"</div>
+    <div class="en">EVERY BAHT COUNTS — TPIF</div>
+  </div>
+
+  <div class="pagenum">03 / 03</div>
+</div>
+
+</body>
+</html>
